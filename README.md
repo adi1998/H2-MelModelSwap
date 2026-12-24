@@ -26,7 +26,7 @@ It is recommended to backup your save from `%USERPROFILE%\Saved Games\Hades II\P
 
 ## AI disclosure
 
-AI was used to help build bespoke tooling for porting Melinoe's animations to other models.
+AI was used to help build some tooling for porting Melinoe's animations to other models.
 
 Model used - Deepseek Flash 4.1
 
