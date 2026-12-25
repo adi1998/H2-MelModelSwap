@@ -1,5 +1,12 @@
+local isMicrosoftStore = rom.paths.GameInstall() ~= rom.paths.Ship()
+
+if isMicrosoftStore then
+    return
+end
+
 local base_address = rom.memory.get_module_base_address()
 
+-- TODO: get address using scan_pattern
 local granny_anim_create_addr = base_address:add(0x1AD6E0)
 
 local ani_swap_lookup = {
@@ -892,24 +899,44 @@ rom.memory.dynamic_hook("granny_anim_Create_hook", "void", {"uint64_t", "uint32_
     nil
 })
 
--- local vertex_pool_patch_pattern = "48 C7 44 24 20 00 00 A0 00 E8"
+-- TODO: remove once this is part of h2m
+local g_shader_effects = base_address:add(0x171AB70)
+local g_static_draw_buffers = base_address:add(0x171A290)
 
--- local vertex_pool_patch_addr = rom.memory.scan_pattern(vertex_pool_patch_pattern)
+local add_resource_addr = base_address:add(0x3F7F0)
 
--- if vertex_pool_patch_addr:is_valid() and not vertex_pool_patch_addr:is_null() then
---     local size_addr = vertex_pool_patch_addr:add(5)
---     print("Current pool size", size_addr:get_dword()/ (2 ^ 20), "MB")
---     VertexPool_lua_patch = size_addr:patch_dword(0x1400000)
---     VertexPool_lua_patch:apply()
---     print("New pool size", size_addr:get_dword()/ (2 ^ 20), "MB")
--- end
+local add_resource_call = rom.memory.dynamic_call("void", {"uint64_t", "uint64_t"}, add_resource_addr)
 
--- local addStaticVertexBuffers_addr = base_address:add(0x1F0CE0)
+function GrowStaticVertexBuffer(effect, new_size, old_size)
+    local fx = g_shader_effects:add(effect * 0xf28)
+    local geo_res = fx:add(0x960)
+    local geo = g_static_draw_buffers:deref():add(0x48 * geo_res:get_dword())
+    print("Current size:", geo:add(0x38):get_qword(), ", new size:", new_size)
 
--- -- __int64 sgg::addStaticVertexBuffers(Shader *shader, const char *vertexShader, unsigned int vertexByteSize, sgg::EShaderEffectType::Enum effect, unsigned __int64 bufferByteSize)
--- rom.memory.dynamic_hook("addStaticVertexBuffers_hook", "uint64_t", {"uint64_t", "uint64_t", "uint32_t", "uint32_t", "uint64_t"}, addStaticVertexBuffers_addr, {
---      function (_, shader, vertexShader, vertexByteSize, effect, bufferByteSize)
---         print("Allocating", bufferByteSize:get())
---         return true
---      end
--- })
+    if old_size ~= geo:add(0x38):get_qword() then
+        print("Unable to find shadow vertex buffer with size", old_size)
+        return
+    end
+
+    local desc = rom.memory.allocate(0x88)
+    local new_buffer = rom.memory.allocate(8)
+
+    desc:add(0x10 + 0x54):set_dword(512)
+    desc:add(0x10 + 0xC):set_dword(3)
+    desc:add(0x10 + 0x10):set_dword(4)
+    desc:add(0x10 + 0):set_qword(new_size)
+    desc:add(0):set_qword(new_buffer:get_address())
+
+    local token = rom.memory.allocate(8)
+    token:set_qword(0)
+    _G[add_resource_call](desc:get_address(), token:get_address())
+
+    if new_buffer:get_qword() == 0 then
+        rom.log.warning("Increasing shadow vertex buffer size failed.")
+    end
+
+    geo:add(0x20):set_qword(new_buffer:get_qword())
+    geo:add(0x38):set_qword(new_size)
+end
+
+GrowStaticVertexBuffer(34, 0x1400000)

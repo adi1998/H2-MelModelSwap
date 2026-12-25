@@ -45,12 +45,12 @@ melskin.AddEntriesToDressData({
         GrannyModel = "Nemesis_Melinoe_Mesh",
         DisableMelArmGlow = true,
     },
-    Demeter = {
-        GrannyTexture = "",
-        SkipArachne = true,
-        GrannyModel = "Demeter_Melinoe_Mesh",
-        DisableMelArmGlow = true,
-    },
+    -- Demeter = {
+    --     GrannyTexture = "",
+    --     SkipArachne = true,
+    --     GrannyModel = "Demeter_Melinoe_Mesh",
+    --     DisableMelArmGlow = true,
+    -- },
     Assassin = {
         GrannyTexture = "",
         SkipArachne = true,
