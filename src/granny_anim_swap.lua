@@ -939,4 +939,4 @@ function GrowStaticVertexBuffer(effect, new_size, old_size)
     geo:add(0x38):set_qword(new_size)
 end
 
-GrowStaticVertexBuffer(34, 0x1400000)
+GrowStaticVertexBuffer(34, 0x1400000, 0xA00000)
