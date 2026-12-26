@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Fix staff floating above/below the hand on differently scaled models.
+- Reduce model file sizes.
+
 ## [0.1.1] - 2026-12-25
 
 - Fix default pink cylinder meshes appearing due to memory limits being hit.

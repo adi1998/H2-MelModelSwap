@@ -1,6 +1,7 @@
 local isMicrosoftStore = rom.paths.GameInstall() ~= rom.paths.Ship()
 
 if isMicrosoftStore then
+    rom.log.warning("MS Store install detected, proportions might be incorrect and pink cylinders might appear.")
     return
 end
 
@@ -873,9 +874,18 @@ local prefix_map = {
     Artemis_Melinoe_Mesh = "Artemis_",
     Nemesis_Melinoe_Mesh = "Nemesis_",
     Demeter_Melinoe_Mesh = "Demeter_",
-    Persephone_Melinoe_Mesh = "Persephone_",
-    Assassin_Melinoe_Mesh = "Assassin_"
+    Assassin_Melinoe_Mesh = "Assassin_",
+    Melinoe_Mesh = "",
 }
+
+local staff_mesh_map = {
+    WeaponStaff_Mesh = true,
+    WeaponStaff_Circe_Mesh = true,
+    WeaponStaff_Asclepius_Mesh = true,
+    WeaponStaff_Anubis_Mesh = true,
+}
+
+local last_prefix = ""
 
 rom.memory.dynamic_hook("granny_anim_Create_hook", "void", {"uint64_t", "uint32_t", "uint32_t", "uint32_t", "bool"}, granny_anim_create_addr, {
     function (_, this, name, grannyAnim, modelFileName, reverse)
@@ -883,15 +893,23 @@ rom.memory.dynamic_hook("granny_anim_Create_hook", "void", {"uint64_t", "uint32_
         local g = rom.data.get_string_from_hash_guid(grannyAnim:get())
         local m = rom.data.get_string_from_hash_guid(modelFileName:get())
         local target = nil
+        if staff_mesh_map[m] then
+            target = last_prefix .. g
+        end
+        if prefix_map[m] == "" then -- restore last_prefix for vanilla mesh
+            last_prefix = ""
+            return true
+        end
         if prefix_map[m] and ani_swap_lookup[g] then
             target = prefix_map[m] .. g
         end
         if target then
             local target_hash = rom.data.get_hash_guid_from_string(target)
             if target_hash ~= 0 then
+                last_prefix = prefix_map[m] or last_prefix
                 grannyAnim:set(target_hash)
             else
-                rom.log.warning("Unable to swap Melinoe's animation:", g, ", to:", target)
+                rom.log.warning("Unable to swap Melinoe's animation:", "'"..g.."'", ", to:", "'"..target"'")
             end
         end
         return true

@@ -18,9 +18,8 @@ It is recommended to backup your save from `%USERPROFILE%\Saved Games\Hades II\P
 
 ## Known issues
 
-- There are a lot of Error logs produced due to the models being packaged differently than the game expects them to be and should be harmless.
+- There are a lot of Error logs produced due to the models being packaged slightly differently than the game expects them to be and should be harmless.
 - Axe omega attack plays the dagger omega attack animation while charging.
-- Staff is offset from its expected location if the model proportions are different from Melinoe's.
 - Some models are too big to fit into skull omega special and some geometry can poke out.
 
 ## AI disclosure
