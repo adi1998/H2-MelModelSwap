@@ -909,7 +909,7 @@ rom.memory.dynamic_hook("granny_anim_Create_hook", "void", {"uint64_t", "uint32_
                 last_prefix = prefix_map[m] or last_prefix
                 grannyAnim:set(target_hash)
             else
-                rom.log.warning("Unable to swap Melinoe's animation:", "'"..g.."'", ", to:", "'"..target"'")
+                rom.log.warning("Unable to swap Melinoe's animation:", "'"..g.."'", ", to:", "'"..target.."'")
             end
         end
         return true
