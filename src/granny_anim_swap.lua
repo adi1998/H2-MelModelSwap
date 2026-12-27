@@ -5,7 +5,11 @@ if isMicrosoftStore then
     return
 end
 
-local base_address = rom.memory.get_module_base_address()
+local ok, base_address = pcall(rom.memory.get_module_base_address)
+if not ok then
+    rom.log.warning("Unable to get base_address, possibly being run using H2Pom. Skipping rom.memory patches.")
+    return
+end
 
 -- TODO: get address using scan_pattern
 local granny_anim_create_addr = base_address:add(0x1AD6E0)

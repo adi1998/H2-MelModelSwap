@@ -15,6 +15,7 @@ melskin.AddEntriesToDressData({
     },
     Prometheus = {
         GrannyTexture = "",
+        DarkSideGrannyTexture = "GR2/PrometheusDarkside_Color",
         SkipArachne = true,
         GrannyModel = "Prometheus_Melinoe_Mesh",
         DisableMelArmGlow = true,
@@ -60,4 +61,14 @@ melskin.AddEntriesToDressData({
 },
 {
     _PLUGIN.guid
+},
+{
+    "Artemis",
+    "Assassin",
+    "Hades",
+    "Nemesis",
+    "Prometheus",
+    "Skelly",
+    "Young Mel",
+    "Zagreus"
 })

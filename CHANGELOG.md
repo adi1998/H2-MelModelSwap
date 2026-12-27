@@ -4,6 +4,8 @@
 
 - Fix staff floating above/below the hand on differently scaled models.
 - Reduce model file sizes.
+- Add Darkside skin for Prometheus.
+- Update Zagreus Darkside skin.
 
 ## [0.1.1] - 2026-12-25
 
