@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
 - Fix staff floating above/below the hand on differently scaled models.
 - Reduce model file sizes.
 - Add Darkside skin for Prometheus.
@@ -15,6 +17,7 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.1...HEAD
+[unreleased]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.2...HEAD
+[0.1.2]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/adi1998/H2-MelModelSwap/tree/0.1.0
