@@ -67,8 +67,6 @@ local function on_reload()
     -- only do things that are safe to run over and over.
 end
 
-import 'granny_anim_swap.lua'
-
 local function on_ready_late()
 end
 
@@ -85,3 +83,5 @@ mods.on_all_mods_loaded(function()
 		loader.load("late", on_ready_late)
 	end)
 end)
+
+import 'granny_anim_swap.lua'

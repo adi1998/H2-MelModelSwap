@@ -11,9 +11,6 @@ if not ok then
     return
 end
 
--- TODO: get address using scan_pattern
-local granny_anim_create_addr = base_address:add(0x1AD6E0)
-
 local ani_swap_lookup = {
     ["Axe_Weapon_Base_AxeEquipIdle_00"] = true,
     ["Axe_Weapon_Base_AxeUnEquipIdle_00"] = true,
@@ -880,6 +877,7 @@ local prefix_map = {
     Demeter_Melinoe_Mesh = "Demeter_",
     Assassin_Melinoe_Mesh = "Assassin_",
     Melinoe_Mesh = "",
+    Dionysus_Melinoe_Mesh = "Dionysus_"
 }
 
 local staff_mesh_map = {
@@ -891,74 +889,84 @@ local staff_mesh_map = {
 
 local last_prefix = ""
 
-rom.memory.dynamic_hook("granny_anim_Create_hook", "void", {"uint64_t", "uint32_t", "uint32_t", "uint32_t", "bool"}, granny_anim_create_addr, {
-    function (_, this, name, grannyAnim, modelFileName, reverse)
-        local n = rom.data.get_string_from_hash_guid(name:get())
-        local g = rom.data.get_string_from_hash_guid(grannyAnim:get())
-        local m = rom.data.get_string_from_hash_guid(modelFileName:get())
-        local target = nil
-        if staff_mesh_map[m] then
-            target = last_prefix .. g
-        end
-        if prefix_map[m] == "" then -- restore last_prefix for vanilla mesh
-            last_prefix = ""
-            return true
-        end
-        if prefix_map[m] and ani_swap_lookup[g] then
-            target = prefix_map[m] .. g
-        end
-        if target then
-            local target_hash = rom.data.get_hash_guid_from_string(target)
-            if target_hash ~= 0 then
-                last_prefix = prefix_map[m] or last_prefix
-                grannyAnim:set(target_hash)
-            else
-                rom.log.warning("Unable to swap Melinoe's animation:", "'"..g.."'", ", to:", "'"..target.."'")
+-- void sgg::GrannyAnimation::Create(sgg::GrannyAnimation *this, sgg::HashGuid name, sgg::HashGuid grannyAnim, sgg::HashGuid modelFileName, bool reverse)
+local granny_anim_create_addr = rom.memory.scan_pattern("48 89 5C 24 10 48 89 7C 24 18 55 48 8D 6C 24 B1")
+if not granny_anim_create_addr:is_null() then
+    rom.memory.dynamic_hook("granny_anim_create_hook", "void", {"uint64_t", "uint32_t", "uint32_t", "uint32_t", "bool"}, granny_anim_create_addr, {
+        function (_, this, name, grannyAnim, modelFileName, reverse)
+            local n = rom.data.get_string_from_hash_guid(name:get())
+            local g = rom.data.get_string_from_hash_guid(grannyAnim:get())
+            local m = rom.data.get_string_from_hash_guid(modelFileName:get())
+            local target = nil
+            if staff_mesh_map[m] then
+                target = last_prefix .. g
             end
-        end
-        return true
-    end,
-    nil
-})
-
--- TODO: remove once this is part of h2m
-local g_shader_effects = base_address:add(0x171AB70)
-local g_static_draw_buffers = base_address:add(0x171A290)
-
-local add_resource_addr = base_address:add(0x3F7F0)
-
-local add_resource_call = rom.memory.dynamic_call("void", {"uint64_t", "uint64_t"}, add_resource_addr)
-
-function GrowStaticVertexBuffer(effect, new_size, old_size)
-    local fx = g_shader_effects:add(effect * 0xf28)
-    local geo_res = fx:add(0x960)
-    local geo = g_static_draw_buffers:deref():add(0x48 * geo_res:get_dword())
-    print("Current size:", geo:add(0x38):get_qword(), ", new size:", new_size)
-
-    if old_size ~= geo:add(0x38):get_qword() then
-        print("Unable to find shadow vertex buffer with size", old_size)
-        return
-    end
-
-    local desc = rom.memory.allocate(0x88)
-    local new_buffer = rom.memory.allocate(8)
-
-    desc:add(0x10 + 0x54):set_dword(512)
-    desc:add(0x10 + 0xC):set_dword(3)
-    desc:add(0x10 + 0x10):set_dword(4)
-    desc:add(0x10 + 0):set_qword(new_size)
-    desc:add(0):set_qword(new_buffer:get_address())
-
-    local token = rom.memory.allocate(8)
-    token:set_qword(0)
-    _G[add_resource_call](desc:get_address(), token:get_address())
-
-    if new_buffer:get_qword() == 0 then
-        rom.log.warning("Increasing shadow vertex buffer size failed.")
-    end
-
-    geo:add(0x20):set_qword(new_buffer:get_qword())
-    geo:add(0x38):set_qword(new_size)
+            if prefix_map[m] == "" then -- restore last_prefix for vanilla mesh
+                last_prefix = ""
+                return true
+            end
+            if prefix_map[m] and ani_swap_lookup[g] then
+                target = prefix_map[m] .. g
+            end
+            if target then
+                local target_hash = rom.data.get_hash_guid_from_string(target)
+                if target_hash ~= 0 then
+                    last_prefix = prefix_map[m] or last_prefix
+                    grannyAnim:set(target_hash)
+                else
+                    rom.log.warning("Unable to swap Melinoe's animation:", "'"..g.."'", ", to:", "'"..target.."'")
+                end
+            end
+            return true
+        end,
+        nil
+    })
 end
 
-GrowStaticVertexBuffer(34, 0x1400000, 0xA00000)
+-- TODO: remove once this is part of h2m
+
+-- sgg::ForgeEffectData sgg::gShaderEffects[40]
+local g_shader_effects = base_address:add(0x171AB70)
+
+-- eastl::vector<sgg::ForgeGeometryBuffers> sgg::gStaticDrawBuffers
+local g_static_draw_buffers = base_address:add(0x171A290)
+
+-- void addResource(BufferLoadDesc *pBufferDesc, unsigned __int64 *token)
+local add_resource_addr = rom.memory.scan_pattern("40 55 53 56 41 54 41 56 48 8D 6C 24 E0 48 81 EC 20 01 00 00")
+if not add_resource_addr:is_null() then
+    local add_resource_call = rom.memory.dynamic_call("void", {"uint64_t", "uint64_t"}, add_resource_addr)
+
+    function GrowStaticVertexBuffer(effect, new_size, old_size)
+        local fx = g_shader_effects:add(effect * 0xf28) -- &sgg::gShaderEffects[effect]
+        local geo_res = fx:add(0x960) -- &fx->mGeometryResource
+        local geo = g_static_draw_buffers:deref():add(0x48 * geo_res:get_dword()) -- sgg::gStaticDrawBuffers[*geo_res]
+        print("Current size:", geo:add(0x38):get_qword(), ", new size:", new_size) -- geo.mVertexBufferSize
+
+        if old_size ~= geo:add(0x38):get_qword() then
+            print("Unable to find shadow vertex buffer with size", old_size)
+            return
+        end
+
+        local desc = rom.memory.allocate(0x88)
+        local new_buffer = rom.memory.allocate(8)
+
+        desc:add(0x10 + 0x54):set_dword(512)
+        desc:add(0x10 + 0xC):set_dword(3)
+        desc:add(0x10 + 0x10):set_dword(4)
+        desc:add(0x10 + 0):set_qword(new_size)
+        desc:add(0):set_qword(new_buffer:get_address())
+
+        local token = rom.memory.allocate(8)
+        token:set_qword(0)
+        _G[add_resource_call](desc:get_address(), token:get_address())
+
+        if new_buffer:get_qword() == 0 then
+            rom.log.warning("Increasing shadow vertex buffer size failed.")
+        end
+
+        geo:add(0x20):set_qword(new_buffer:get_qword())
+        geo:add(0x38):set_qword(new_size)
+    end
+
+    GrowStaticVertexBuffer(34, 0x1400000, 0xA00000)
+end

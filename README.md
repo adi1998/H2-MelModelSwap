@@ -1,6 +1,17 @@
 ## Mel Model Swap
 
-Swaps Melinoe's model to other characters' model.
+Swaps Melinoe's model to other characters' model. Currently included models:
+
+ - Artemis
+ - Assassin
+ - Hades
+ - Demeter
+ - Dionysus
+ - Nemesis
+ - Prometheus
+ - Skelly
+ - Young Mel
+ - Zagreus
 
 ## Usage
 
