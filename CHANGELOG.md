@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add Dionysus.
+- Artemis's hair should stay on her back rather than clip into it.
+
 ## [0.1.2] - 2026-12-27
 
 - Fix staff floating above/below the hand on differently scaled models.
