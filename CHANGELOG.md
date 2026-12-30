@@ -2,8 +2,10 @@
 
 ## [Unreleased]
 
-- Add Dionysus.
-- Artemis's hair should stay on her back rather than clip into it.
+- Add Dionysus, Demeter and Frinos.
+- Most models should no longer appear to slide around in place when in idle state.
+- Artemis's hair should stay on her back rather than clip into the body.
+- Suppress error log spam.
 
 ## [0.1.2] - 2026-12-27
 

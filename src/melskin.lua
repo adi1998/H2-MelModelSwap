@@ -59,12 +59,19 @@ melskin.AddEntriesToDressData({
         DisableMelArmGlow = true,
     },
     Dionysus = {
-        GrannyTexture = "",
+        GrannyTexture = "GR2/Dionysus_Melinoe_Color",
         DarkSideGrannyTexture = "GR2/DionysusDream_Color",
         SkipArachne = true,
         GrannyModel = "Dionysus_Melinoe_Mesh",
         DisableMelArmGlow = true,
-    }
+    },
+    Frinos = {
+        GrannyTexture = "GR2/Frinos_Melinoe_Color",
+        DarkSideGrannyTexture = "GR2/FrogNightmare_Color",
+        SkipArachne = true,
+        GrannyModel = "Frinos_Melinoe_Mesh",
+        DisableMelArmGlow = true,
+    },
 },
 {
     _PLUGIN.guid
@@ -72,8 +79,10 @@ melskin.AddEntriesToDressData({
 {
     "Artemis",
     "Assassin",
-    "Hades",
     "Demeter",
+    "Dionysus",
+    "Frinos",
+    "Hades",
     "Nemesis",
     "Prometheus",
     "Skelly",

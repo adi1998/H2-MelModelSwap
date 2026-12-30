@@ -877,7 +877,8 @@ local prefix_map = {
     Demeter_Melinoe_Mesh = "Demeter_",
     Assassin_Melinoe_Mesh = "Assassin_",
     Melinoe_Mesh = "",
-    Dionysus_Melinoe_Mesh = "Dionysus_"
+    Dionysus_Melinoe_Mesh = "Dionysus_",
+    -- Frinos_Mesh = "Frinos_"
 }
 
 local staff_mesh_map = {
@@ -969,4 +970,25 @@ if not add_resource_addr:is_null() then
     end
 
     GrowStaticVertexBuffer(34, 0x1400000, 0xA00000)
+end
+
+-- TODO: remove once we can ship sdb alongside the gpk
+local log_offset_addr_table = {
+    [0x1AC784] = {
+        expected = 0xE6CBF7E8,
+        msg = "String database remap failed for %s"
+    },
+    [0x1AC72E] = {
+        expected = 0XE6CC4DE8,
+        msg = "GrannyStringDatabaseFile for %s not loaded."
+    }
+}
+
+for offset, patch in pairs(log_offset_addr_table) do
+    if base_address:add(offset):get_dword() == patch.expected then
+        rom.log.warning("Suppressing \"".. patch.msg .."\" errors.")
+        for i = 0, 4 do
+            base_address:add(offset + i):patch_byte(0x90):apply()
+        end
+    end
 end
