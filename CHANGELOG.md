@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 - Add Dionysus, Demeter and Frinos.
 - Most models should no longer appear to slide around in place when in idle state.
 - Artemis's hair should stay on her back rather than clip into the body.
@@ -22,7 +24,8 @@
 
 - First version of the mod!
 
-[unreleased]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.2...HEAD
+[unreleased]: https://github.com/adi1998/H2-MelModelSwap/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.2...0.2.0
 [0.1.2]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.1...0.1.2
 [0.1.1]: https://github.com/adi1998/H2-MelModelSwap/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/adi1998/H2-MelModelSwap/tree/0.1.0
