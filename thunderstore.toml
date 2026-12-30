@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "zerp"
 name = "MelModelSwap"
-versionNumber = "0.1.2"
+versionNumber = "0.2.0"
 description = "Swaps Melinoe's model to other characters' model."
 websiteUrl = "https://github.com/adi1998/H2-MelModelSwap"
 containsNsfwContent = false
