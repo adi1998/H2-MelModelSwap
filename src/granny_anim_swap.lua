@@ -872,13 +872,11 @@ local prefix_map = {
     YoungMel_Melinoe_Mesh = "YoungMel_",
     Hades_Melinoe_Mesh = "Hades_",
     Zagreus_Melinoe_Mesh = "Zagreus_",
-    Artemis_Melinoe_Mesh = "Artemis_",
     Nemesis_Melinoe_Mesh = "Nemesis_",
     Demeter_Melinoe_Mesh = "Demeter_",
     Assassin_Melinoe_Mesh = "Assassin_",
     Melinoe_Mesh = "",
     Dionysus_Melinoe_Mesh = "Dionysus_",
-    -- Frinos_Mesh = "Frinos_"
 }
 
 local staff_mesh_map = {

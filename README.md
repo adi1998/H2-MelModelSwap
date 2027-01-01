@@ -28,11 +28,6 @@ Use r2modman by ebkr from [Thunderstore](https://thunderstore.io/package/ebkr/r2
 
 It is recommended to backup your save from `%USERPROFILE%\Saved Games\Hades II\Profile*.sav` in case there are unknown issues with the mod.
 
-## Known issues
-
-- Axe omega attack plays the dagger omega attack animation while charging.
-- Some models are too big to fit into skull omega special and some geometry can poke out.
-
 ## AI disclosure
 
 AI was used to help build some tooling for porting Melinoe's animations to other models.

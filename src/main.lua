@@ -85,3 +85,4 @@ mods.on_all_mods_loaded(function()
 end)
 
 import 'granny_anim_swap.lua'
+import 'sjson.lua'
